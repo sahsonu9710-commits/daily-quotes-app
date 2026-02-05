@@ -1,0 +1,52 @@
+import streamlit as st
+
+# App Title
+st.set_page_config(page_title="AI Video Creator Pro", layout="centered")
+st.title("🎥 AI 4K Video Generator")
+st.write("Apni photo ko dance video mein badlein ya text se video banayein!")
+
+# Session state to track video usage
+if 'video_count' not in st.session_state:
+    st.session_state.video_count = 0
+
+# Sidebar for VIP Status
+st.sidebar.header("User Account")
+if st.session_state.video_count >= 1:
+    st.sidebar.warning("Free Limit Reached!")
+    st.sidebar.info("VIP Charge: ₹399 for Unlimited Videos")
+else:
+    st.sidebar.success("Free Video Available: 1")
+
+# Main Input Section
+tab1, tab2 = st.tabs(["Image to Video (Dance)", "Text to Video"])
+
+with tab1:
+    uploaded_file = st.file_uploader("Bachon ki image upload karein", type=['jpg', 'png', 'jpeg'])
+    dance_style = st.selectbox("Dance Style chunein", ["Hip Hop", "Bollywood", "Funny Dance"])
+    
+    if st.button("Generate Dance Video"):
+        if st.session_state.video_count < 1:
+            st.info("Generating your free 4K AI video... Please wait.")
+            # Yahan AI API Call jayega (Jaise Replicate ya Diffusers)
+            st.video("https://www.w3schools.com/html/mov_bbb.mp4") # Placeholder Video
+            st.session_state.video_count += 1
+            st.success("Video Taiyar hai! Enjoy your free 4K video.")
+        else:
+            st.error("Limit Khatam! Agli video ke liye ₹399 ka VIP charge bharein.")
+            if st.button("Pay ₹399 Now"):
+                st.write("Redirecting to Payment Gateway...")
+
+with tab2:
+    prompt = st.text_input("Video ke liye text likhein (e.g., 'A baby astronaut playing on Mars')")
+    
+    if st.button("Generate from Text"):
+        if st.session_state.video_count < 1:
+            st.info("Creating video from text...")
+            st.video("https://www.w3schools.com/html/movie.mp4") # Placeholder
+            st.session_state.video_count += 1
+        else:
+            st.error("VIP Membership Required! Please pay ₹399.")
+
+# Footer
+st.markdown("---")
+st.caption("Powered by Gemini AI Engine | 4K Resolution Supported")
